@@ -212,11 +212,24 @@ python "E:/工作区/masyun-homepage/scripts/ssh_exec.py" "ls -la /var/www/rag-f
 
 ---
 
-## 待完成任务
+## 已完成功能
 
-- [ ] 创建管理员页面（app/admin/knowledge/）
-- [ ] 递归语义切分
-- [ ] Rerank 重排序
+- [x] 管理员页面（app/admin/knowledge/）
+  - 知识库状态展示
+  - 文档上传
+  - 知识库重建
+  - 任务进度监控
+- [x] 递归语义切分
+  - 基于文档结构的智能分割
+  - 语义边界检测
+  - 多层级递归处理
+
+## 待启用功能
+
+- [ ] **Rerank 重排序**（代码已就绪，需服务器内存 ≥4GB）
+  - 支持 BGE 本地模型 / Cohere API
+  - 预期提升检索准确率 5-10%
+  - 启用方式：安装 `sentence-transformers` 并设置 `RERANK_ENABLED=True`
 
 ---
 
