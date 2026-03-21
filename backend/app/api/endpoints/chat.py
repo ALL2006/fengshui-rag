@@ -1,6 +1,7 @@
 """
 聊天 API 端点
 """
+import json
 from fastapi import APIRouter, Depends
 from fastapi.responses import StreamingResponse
 
@@ -49,11 +50,12 @@ async def ask_question_stream(
                 question=request.question,
                 history=request.history
             ):
-                yield f"data: {chunk.model_dump_json()}\n\n"
+                # chunk 是 dict，使用 json.dumps
+                yield f"data: {json.dumps(chunk, ensure_ascii=False)}\n\n"
         except RAGException as e:
-            yield f"data: {{'type': 'error', 'content': '{e.message}', 'code': '{e.code}'}}\n\n"
+            yield f"data: {json.dumps({'type': 'error', 'content': e.message, 'code': e.code}, ensure_ascii=False)}\n\n"
         except Exception as e:
-            yield f"data: {{'type': 'error', 'content': '服务器错误'}}\n\n"
+            yield f"data: {json.dumps({'type': 'error', 'content': '服务器错误'}, ensure_ascii=False)}\n\n"
         finally:
             yield "data: [DONE]\n\n"
 
