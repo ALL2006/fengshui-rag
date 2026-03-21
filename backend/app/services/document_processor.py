@@ -19,6 +19,7 @@ from app.core.exceptions import (
     FileTooLargeError
 )
 from app.services.embedding import get_embedding_service
+from app.services.semantic_chunker import SemanticChunker, ChunkerConfig, ChunkLevel
 
 
 class DocumentProcessor:
@@ -40,9 +41,85 @@ class DocumentProcessor:
         self.embedding_service = get_embedding_service()
         self.chunk_size = settings.RAG_CHUNK_SIZE
         self.chunk_overlap = settings.RAG_CHUNK_OVERLAP
+
+        # 语义切分配置
+        self.use_semantic_chunking = settings.SEMANTIC_CHUNKING_ENABLED
+        if self.use_semantic_chunking:
+            self.semantic_chunker = SemanticChunker(ChunkerConfig(
+                target_chunk_size=settings.SEMANTIC_CHUNK_SIZE,
+                max_chunk_size=settings.SEMANTIC_CHUNK_SIZE * 2,
+                min_chunk_size=settings.SEMANTIC_MIN_CHUNK_SIZE,
+                semantic_threshold=settings.SEMANTIC_THRESHOLD,
+                use_semantic_boundaries=True,
+                enable_recursive=True
+            ))
+        else:
+            self.semantic_chunker = None
+
         self._initialized = True
 
     # ==================== 文件上传安全处理 ====================
+
+    async def process_upload_from_bytes(
+        self,
+        content: bytes,
+        filename: str,
+        content_type: str = None
+    ) -> Dict[str, Any]:
+        """
+        从字节流处理上传的文件（用于异步任务）
+
+        包含完整的安全检查：
+        - 文件类型验证
+        - 文件大小限制
+        - 安全文件名
+        """
+        # 1. 验证文件扩展名
+        await self._validate_file_extension(filename)
+
+        # 2. 验证文件大小
+        size = len(content)
+        max_size = settings.max_upload_size_bytes
+        if size > max_size:
+            raise FileTooLargeError(settings.MAX_UPLOAD_SIZE_MB)
+
+        # 3. 生成安全文件名
+        safe_filename = self._generate_safe_filename(filename)
+
+        # 4. 安全保存文件
+        file_path = await self._save_bytes_safely(content, safe_filename)
+
+        # 5. 处理文档
+        try:
+            result = await self.process_document(file_path)
+            result["filename"] = safe_filename
+            result["original_filename"] = filename
+            return result
+        except Exception as e:
+            # 处理失败时删除文件
+            if os.path.exists(file_path):
+                os.remove(file_path)
+            raise
+
+    async def _save_bytes_safely(self, content: bytes, safe_filename: str) -> str:
+        """安全保存字节流到文件"""
+        # 确保上传目录存在
+        os.makedirs(settings.UPLOAD_DIR, exist_ok=True)
+
+        # 构建安全的文件路径
+        file_path = os.path.normpath(
+            os.path.join(settings.UPLOAD_DIR, safe_filename)
+        )
+
+        # 验证路径是否在允许的目录内（防止路径遍历）
+        if not file_path.startswith(os.path.abspath(settings.UPLOAD_DIR)):
+            raise FileUploadError("非法的文件路径")
+
+        # 异步保存文件
+        async with aiofiles.open(file_path, 'wb') as f:
+            await f.write(content)
+
+        return file_path
 
     async def process_upload(self, file: UploadFile) -> Dict[str, Any]:
         """
@@ -153,21 +230,39 @@ class DocumentProcessor:
         # 根据扩展名选择解析器
         text = await self._extract_text(file_path, ext)
 
-        # 分块
-        chunks = self._split_text_into_chunks(text, file_path)
-
-        # 异步生成嵌入
-        chunk_texts = [chunk["text"] for chunk in chunks]
-        embeddings = await self.embedding_service.embed_texts_async(chunk_texts)
-
-        # 添加嵌入向量
-        for chunk, embedding in zip(chunks, embeddings):
-            chunk["embedding"] = embedding
+        # 分块（支持语义切分）
+        if self.use_semantic_chunking and self.semantic_chunker:
+            chunks = await self.semantic_chunker.chunk(text, file_path)
+            # 转换为兼容格式
+            chunks = [
+                {
+                    "text": chunk.text,
+                    "source_file": chunk.source_file,
+                    "embedding": chunk.embedding,
+                    "metadata": {
+                        **chunk.metadata,
+                        "level": chunk.level.value,
+                        "start_offset": chunk.start_offset,
+                        "end_offset": chunk.end_offset,
+                        "chunking_method": "semantic"
+                    }
+                }
+                for chunk in chunks
+            ]
+        else:
+            chunks = self._split_text_into_chunks(text, file_path)
+            # 异步生成嵌入
+            chunk_texts = [chunk["text"] for chunk in chunks]
+            embeddings = await self.embedding_service.embed_texts_async(chunk_texts)
+            # 添加嵌入向量
+            for chunk, embedding in zip(chunks, embeddings):
+                chunk["embedding"] = embedding
 
         return {
             "chunks": chunks,
             "chunks_count": len(chunks),
-            "text_length": len(text)
+            "text_length": len(text),
+            "chunking_method": "semantic" if self.use_semantic_chunking else "fixed"
         }
 
     async def _extract_text(self, file_path: str, ext: str) -> str:

@@ -87,6 +87,18 @@ class Settings(BaseSettings):
     RAGAS_ENABLED: bool = False  # 是否启用RAGAS评估
     RAGAS_SAMPLE_RATE: float = 0.1  # 评估采样率
 
+    # ==================== 语义切分配置 ====================
+    SEMANTIC_CHUNKING_ENABLED: bool = True  # 是否启用语义切分
+    SEMANTIC_CHUNK_SIZE: int = 512  # 语义切分目标大小
+    SEMANTIC_THRESHOLD: float = 0.5  # 语义相似度阈值
+    SEMANTIC_MIN_CHUNK_SIZE: int = 100  # 最小分块大小
+
+    # ==================== Rerank 配置 ====================
+    RERANK_ENABLED: bool = False  # 是否启用Rerank
+    RERANK_PROVIDER: str = "bge"  # rerank提供者: bge / cohere
+    RERANK_TOP_N: int = 5  # rerank后返回的文档数
+    COHERE_API_KEY: str = ""  # Cohere API密钥
+
     class Config:
         env_file = ".env"
         env_file_encoding = "utf-8"

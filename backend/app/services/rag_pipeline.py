@@ -20,6 +20,7 @@ from app.services.hybrid_retriever import get_hybrid_retriever, HybridRetriever
 from app.services.query_rewriter import get_query_rewriter, QueryRewriter, RewriteStrategy
 from app.services.hyde import get_hyde_service, HyDEService
 from app.services.ragas_evaluator import get_ragas_evaluator, RAGASEvaluator
+from app.services.reranker import get_reranker, rerank_documents
 
 logger = get_logger(__name__)
 
@@ -42,6 +43,9 @@ class RAGConfig:
     hyde_alpha: float = 0.5
     evaluate: bool = False
     top_k: int = None
+    # Rerank 配置
+    use_rerank: bool = None  # None 表示使用全局配置
+    rerank_top_n: int = None  # None 表示使用全局配置
 
 
 class RAGPipeline:
@@ -70,6 +74,7 @@ class RAGPipeline:
         self.query_rewriter = get_query_rewriter()
         self.hyde_service = get_hyde_service()
         self.ragas_evaluator = get_ragas_evaluator()
+        self.reranker = get_reranker()  # Reranker 服务
 
         # LLM客户端
         self.llm_client = OpenAI(
@@ -84,7 +89,9 @@ class RAGPipeline:
             use_query_rewrite=True,
             rewrite_strategy=RewriteStrategy.EXPAND,
             use_hyde=False,
-            evaluate=False
+            evaluate=False,
+            use_rerank=settings.RERANK_ENABLED,
+            rerank_top_n=settings.RERANK_TOP_N
         )
 
         self._initialized = True
@@ -138,7 +145,9 @@ class RAGPipeline:
             mode=config.retrieval_mode,
             top_k=top_k,
             use_hyde=config.use_hyde,
-            hyde_alpha=config.hyde_alpha
+            hyde_alpha=config.hyde_alpha,
+            use_rerank=config.use_rerank,
+            rerank_top_n=config.rerank_top_n
         )
 
         # 3. 构建上下文
@@ -199,7 +208,9 @@ class RAGPipeline:
         mode: RetrievalMode,
         top_k: int,
         use_hyde: bool = False,
-        hyde_alpha: float = 0.5
+        hyde_alpha: float = 0.5,
+        use_rerank: bool = None,
+        rerank_top_n: int = None
     ) -> List[Dict[str, Any]]:
         """检索相关文档"""
         try:
@@ -226,6 +237,16 @@ class RAGPipeline:
                 results = await self.hybrid_retriever.search(query, top_k)
 
             logger.info(f"检索完成: 模式={mode.value}, 结果数={len(results)}")
+
+            # Rerank 重排序
+            should_rerank = use_rerank if use_rerank is not None else settings.RERANK_ENABLED
+            if should_rerank and self.reranker and results:
+                rerank_n = rerank_top_n or settings.RERANK_TOP_N
+                # 检索更多文档用于重排序
+                if len(results) > rerank_n:
+                    results = await rerank_documents(query, results, rerank_n)
+                    logger.info(f"Rerank 完成: 结果数={len(results)}")
+
             return results
 
         except Exception as e:
@@ -272,7 +293,9 @@ class RAGPipeline:
                 mode=config.retrieval_mode,
                 top_k=config.top_k or settings.RAG_TOP_K,
                 use_hyde=config.use_hyde,
-                hyde_alpha=config.hyde_alpha
+                hyde_alpha=config.hyde_alpha,
+                use_rerank=config.use_rerank,
+                rerank_top_n=config.rerank_top_n
             )
         except Exception as e:
             yield {

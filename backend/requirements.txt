@@ -17,6 +17,9 @@ openai>=1.30.0
 chromadb>=0.5.0
 zhipuai==2.0.1
 
+# ==================== Rerank & 语义切分 ====================
+sentence-transformers>=2.2.0
+
 # ==================== LangChain ====================
 langchain==0.1.0
 langchain-community==0.0.10
