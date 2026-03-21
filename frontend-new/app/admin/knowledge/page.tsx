@@ -268,7 +268,12 @@ export default function KnowledgePage() {
   const fetchTasks = useCallback(async () => {
     try {
       const data = await knowledgeApi.listTasks()
-      setTasks(data.data || [])
+      // 类型转换
+      const tasks = (data.data || []).map(t => ({
+        ...t,
+        status: t.status as "pending" | "running" | "completed" | "failed"
+      }))
+      setTasks(tasks)
     } catch (error) {
       console.error("获取任务列表失败:", error)
     } finally {
