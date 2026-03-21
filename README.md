@@ -14,16 +14,17 @@
 ## 技术架构
 
 ```
-用户界面 (React) → API网关 (FastAPI) → 处理层 (RAG) → 存储层 (ChromaDB + BGE-M3)
+用户界面 (Next.js) → API网关 (FastAPI) → 处理层 (RAG) → 存储层 (ChromaDB + 智谱AI)
 ```
 
 ### 核心技术
 
-- **前端**：React 18 + TypeScript + Ant Design
-- **后端**：FastAPI + Python
+- **前端**：Next.js 15 + React 19 + TypeScript + Tailwind CSS
+- **后端**：FastAPI + Python 3.12
 - **向量数据库**：ChromaDB
-- **嵌入模型**：BGE-M3 (中文优化)
+- **嵌入模型**：智谱 AI Embedding-3 (2048维)
 - **语言模型**：DeepSeek API
+- **稀疏检索**：BM25 + jieba 分词
 
 ## 快速开始
 
@@ -61,20 +62,34 @@
 ## 项目结构
 
 ```
-C:\rag_system\rag_system_pro\
+E:\工作区\rag_system\rag_system_pro\
 ├── knowledge_base\          # 知识库文件
-│   ├── 系统课程\           # 风水系统课程
-│   └── 秘课内容\           # 秘传课程内容
+│   └── 知识库\             # 风水课程文档
+│       ├── 系统课程\       # 39课系统课程
+│       └── 秘课内容\       # 4个秘传课程
 ├── backend\                 # Python后端
 │   ├── app\               # 应用代码
+│   │   ├── api/endpoints/ # API 路由
+│   │   ├── services/      # 业务逻辑（RAG、检索等）
+│   │   ├── models/        # 数据模型
+│   │   └── main.py        # 入口文件
 │   ├── requirements.txt    # Python依赖
 │   └── .env.example       # 环境变量模板
-├── frontend\               # React前端
-│   ├── src\              # 源代码
-│   └── package.json       # Node.js依赖
+├── frontend\               # 旧前端（Vue 3）- 保留参考
+├── frontend-new\           # 新前端（Next.js 15）✨ 当前使用
+│   ├── app/              # 页面路由
+│   ├── components/       # UI组件
+│   ├── lib/api/          # API客户端
+│   ├── stores/           # 状态管理
+│   └── HANDOVER.md       # 前端交接文档
+├── docs/                   # 项目文档
+│   ├── AI_HANDOVER.md      # 原始交接文档
+│   ├── AI_HANDOVER_V2.md   # 后端交接文档
+│   ├── ISSUE_LOG.md        # 问题解决日志 ✨ NEW
+│   ├── P1_P2_OPTIMIZATION_REPORT.md
+│   └── RAG_OPTIMIZATION_PLAN.md
 ├── chroma_db\            # 向量数据库（自动生成）
 ├── uploads\              # 文档上传目录
-├── start.bat             # 启动脚本
 └── 部署指南.md           # 详细部署文档
 ```
 
@@ -107,13 +122,34 @@ C:\rag_system\rag_system_pro\
 - `POST /api/knowledge/upload` - 上传文档
 - `POST /api/knowledge/rebuild` - 重建知识库
 
-## 开发计划
+## 开发进度
 
+### 已完成 ✅
+- [x] JWT 用户认证系统
+- [x] 智谱 AI 嵌入集成
+- [x] ChromaDB 向量存储
+- [x] BM25 稀疏检索
+- [x] 混合检索（BM25 + 向量）
+- [x] 查询改写
+- [x] HyDE 假设文档嵌入
+- [x] RAGAS 质量评估
+- [x] Next.js 15 前端重构
+- [x] 服务器部署上线
+
+### 进行中 🔄
+- [ ] 管理员知识库管理页面
+
+### 待开发 📋
+- [ ] 递归语义切分
+- [ ] Rerank 重排序
 - [ ] 多模态支持（图片、图表）
-- [ ] 用户认证系统
 - [ ] 知识图谱集成
-- [ ] 移动端适配
-- [ ] 微服务架构升级
+- [ ] 移动端适配优化
+
+## 在线访问
+
+- 网站地址：https://www.masyun.site/rag/
+- API 文档：https://www.masyun.site/rag/api/docs
 
 ## 常见问题
 
