@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useRef, useEffect } from "react"
+import { useState, useRef, useEffect, useCallback } from "react"
 import { Send, Loader2, Sparkles, BookOpen, Menu, User, LogOut, Sun, Moon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -113,6 +113,14 @@ export default function Home() {
   const [input, setInput] = useState("")
   const messagesEndRef = useRef<HTMLDivElement>(null)
 
+  // 使用ref来解决闭包问题
+  const currentAnswerRef = useRef<string>("")
+
+  // 同步currentAnswer到ref
+  useEffect(() => {
+    currentAnswerRef.current = currentAnswer
+  }, [currentAnswer])
+
   useEffect(() => {
     checkAuth()
   }, [checkAuth])
@@ -130,6 +138,7 @@ export default function Home() {
     setLoading(true)
     setCurrentAnswer("")
     setSources([])
+    currentAnswerRef.current = ""
 
     try {
       const history = messages.map(m => ({ role: m.role, content: m.content }))
@@ -138,11 +147,15 @@ export default function Home() {
         { question, history },
         (chunk) => {
           if (chunk.type === "content" && chunk.content) {
-            setCurrentAnswer(currentAnswer + chunk.content)
+            // 使用ref获取最新值，然后更新状态
+            const newAnswer = currentAnswerRef.current + chunk.content
+            currentAnswerRef.current = newAnswer
+            setCurrentAnswer(newAnswer)
           } else if (chunk.type === "sources" && chunk.sources) {
             setSources(chunk.sources)
           } else if (chunk.type === "done") {
-            addMessage({ role: "assistant", content: currentAnswer })
+            // 使用ref中的完整答案
+            addMessage({ role: "assistant", content: currentAnswerRef.current })
             setCurrentAnswer("")
             setLoading(false)
           }

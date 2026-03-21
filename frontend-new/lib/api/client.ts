@@ -186,7 +186,8 @@ export const knowledgeApi = {
     return request('/knowledge/status')
   },
 
-  upload: async (file: File): Promise<{ message: string }> => {
+  // 上传文档（异步模式）
+  upload: async (file: File): Promise<{ status: string; message: string; task_id: string }> => {
     const formData = new FormData()
     formData.append('file', file)
 
@@ -205,7 +206,77 @@ export const knowledgeApi = {
     return response.json()
   },
 
-  rebuild: async (): Promise<{ message: string }> => {
+  // 重建知识库（异步模式）
+  rebuild: async (): Promise<{ status: string; message: string; task_id: string }> => {
     return request('/knowledge/rebuild', { method: 'POST' })
+  },
+
+  // 查询任务状态
+  getTaskStatus: async (taskId: string): Promise<{
+    status: string
+    data: {
+      task_id: string
+      task_type: string
+      status: 'pending' | 'running' | 'completed' | 'failed'
+      progress: number
+      message: string
+      result?: Record<string, unknown>
+      error?: string
+      created_at?: string
+      started_at?: string
+      completed_at?: string
+    }
+  }> => {
+    return request(`/knowledge/task/${taskId}`)
+  },
+
+  // 轮询任务直到完成
+  pollTask: async (
+    taskId: string,
+    onProgress?: (progress: number, message: string) => void,
+    intervalMs: number = 1000,
+    maxAttempts: number = 300
+  ): Promise<{
+    success: boolean
+    result?: Record<string, unknown>
+    error?: string
+  }> => {
+    for (let i = 0; i < maxAttempts; i++) {
+      const response = await knowledgeApi.getTaskStatus(taskId)
+      const task = response.data
+
+      if (onProgress) {
+        onProgress(task.progress, task.message)
+      }
+
+      if (task.status === 'completed') {
+        return { success: true, result: task.result }
+      }
+
+      if (task.status === 'failed') {
+        return { success: false, error: task.error }
+      }
+
+      // 等待后继续轮询
+      await new Promise(resolve => setTimeout(resolve, intervalMs))
+    }
+
+    return { success: false, error: '轮询超时' }
+  },
+
+  // 列出所有任务
+  listTasks: async (taskType?: string): Promise<{
+    status: string
+    data: Array<{
+      task_id: string
+      task_type: string
+      status: string
+      progress: number
+      message: string
+      created_at?: string
+    }>
+  }> => {
+    const query = taskType ? `?task_type=${taskType}` : ''
+    return request(`/knowledge/tasks${query}`)
   },
 }

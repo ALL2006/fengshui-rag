@@ -131,6 +131,163 @@ error: The following untracked working tree files would be overwritten by merge:
 
 ---
 
+## 2026-03-21 功能测试发现的问题
+
+### 问题 6: 知识库管理API超时 (504 Gateway Timeout)
+
+**现象**：
+- `/knowledge/upload` 返回 504
+- `/knowledge/rebuild` 返回 504
+
+**测试结果**：
+```
+| API | 状态 | HTTP |
+|-----|------|------|
+| /knowledge/status | ✅ 可用 | 200 |
+| /knowledge/upload | ❌ 超时 | 504 |
+| /knowledge/rebuild | ❌ 超时 | 504 |
+```
+
+**原因**：
+1. 文档处理（解析→分块→向量化→存储）是同步操作
+2. 处理45个文档/280个chunks耗时超过Nginx默认60秒超时
+3. Nginx配置在 `/etc/nginx/sites-enabled/masyun.conf`
+
+**解决方案**：
+将同步操作改为异步任务模式：
+1. 创建后台任务管理器
+2. 上传/重建接口立即返回 task_id
+3. 新增 `/knowledge/task/{task_id}` 查询任务状态
+4. 前端轮询任务状态
+
+**技术实现细节**：
+
+```python
+# 1. 创建任务管理器 (task_manager.py)
+class TaskStatus(str, Enum):
+    PENDING = "pending"
+    RUNNING = "running"
+    COMPLETED = "completed"
+    FAILED = "failed"
+
+class TaskManager:
+    async def create_task(self, task_type: str) -> str:
+        task_id = str(uuid.uuid4())[:8]
+        # ... 创建任务记录
+
+    async def run_task(self, task_id: str, coro: Callable, *args, **kwargs):
+        # ... 后台执行任务
+
+# 2. 修改API端点 (knowledge.py)
+@router.post("/upload")
+async def upload_document(
+    background_tasks: BackgroundTasks,
+    file: UploadFile = File(...),
+    ...
+):
+    task_id = await task_manager.create_task("upload")
+    background_tasks.add_task(process_upload_task, ...)
+    return {"status": "accepted", "task_id": task_id}
+
+@router.get("/task/{task_id}")
+async def get_task_status(task_id: str, ...):
+    task = await task_manager.get_task(task_id)
+    return {"status": "success", "data": {...}}
+```
+
+**测试结果**：
+```
+=== 修复前 ===
+POST /knowledge/upload → 504 Gateway Timeout
+POST /knowledge/rebuild → 504 Gateway Timeout
+
+=== 修复后 ===
+POST /knowledge/upload → 200 {"status":"accepted","task_id":"98c76fec"}
+GET /knowledge/task/98c76fec → {"status":"completed","progress":100}
+
+POST /knowledge/rebuild → 200 {"status":"accepted","task_id":"7fe20fab"}
+GET /knowledge/task/7fe20fab → {"status":"completed","progress":100}
+```
+
+**影响文件**：
+- `backend/app/api/endpoints/knowledge.py` - 修改为异步模式
+- `backend/app/services/task_manager.py` - 新增任务管理器
+- `backend/app/services/document_processor.py` - 新增 process_upload_from_bytes 方法
+- `frontend-new/lib/api/client.ts` - 新增 getTaskStatus/pollTask 方法
+
+**服务器重启命令**：
+```bash
+sudo systemctl restart rag-api
+```
+
+**设计模式**：
+- 使用 FastAPI BackgroundTasks 实现非阻塞后台任务
+- 任务状态使用内存存储（可扩展为Redis）
+- 前端可通过轮询 `/task/{id}` 获取进度
+
+---
+
+### 问题 7: React Hydration 错误 (#418)
+
+**错误信息**：
+```
+Uncaught Error: Minified React error #418
+Hydration failed because the server rendered HTML didn't match the client.
+```
+
+**现象**：
+- 用户输入问题后无法收到回复
+- 控制台报 Hydration 错误
+
+**原因**：
+1. `auth-store.ts` 在初始化时访问 `localStorage`，导致服务端/客户端状态不一致
+2. `page.tsx` 中流式响应回调存在闭包问题，`currentAnswer` 未正确更新
+
+**解决方案**：
+
+```typescript
+// 1. 修复 auth-store.ts - 初始状态不访问 localStorage
+export const useAuthStore = create<AuthState>((set) => ({
+  user: null,
+  // 修复前: isAuthenticated: !!getAccessToken()  // 服务端会报错
+  // 修复后: 初始化为 false，在 useEffect 中检查
+  isAuthenticated: false,
+  isLoading: true,
+  ...
+}))
+
+// 2. 修复 page.tsx - 使用 useRef 解决闭包问题
+const currentAnswerRef = useRef<string>("")
+
+useEffect(() => {
+  currentAnswerRef.current = currentAnswer
+}, [currentAnswer])
+
+// 在回调中使用 ref 获取最新值
+await chatApi.askStream(
+  { question, history },
+  (chunk) => {
+    if (chunk.type === "content" && chunk.content) {
+      const newAnswer = currentAnswerRef.current + chunk.content
+      currentAnswerRef.current = newAnswer
+      setCurrentAnswer(newAnswer)
+    }
+  },
+  ...
+)
+```
+
+**影响文件**：
+- `frontend-new/stores/auth-store.ts`
+- `frontend-new/app/page.tsx`
+
+**技术要点**：
+- Next.js SSR/SSG 时不能访问 `window`、`localStorage` 等浏览器 API
+- React 闭包问题：回调函数中捕获的状态不会自动更新
+- 解决方案：使用 `useRef` + `useEffect` 同步状态
+
+---
+
 ## 待记录的问题
 
 *（后续遇到的问题将在此记录）*
@@ -161,6 +318,17 @@ error: The following untracked working tree files would be overwritten by merge:
    - [ ] 配置文件语法是否正确 (`nginx -t`)
    - [ ] 路径是否正确
    - [ ] 是否重载配置 (`systemctl reload nginx`)
+
+5. **前端 Hydration 问题**
+   - [ ] 检查是否有服务端访问 `localStorage`/`window`
+   - [ ] 检查 `suppressHydrationWarning` 是否添加
+   - [ ] 检查 `useEffect` 中是否正确处理浏览器 API
+   - [ ] 检查回调函数中的闭包问题
+
+6. **流式响应问题**
+   - [ ] 检查 Nginx 是否禁用缓冲 (`X-Accel-Buffering: no`)
+   - [ ] 检查前端是否使用 `useRef` 解决闭包问题
+   - [ ] 检查 SSE 数据格式是否正确
 
 ---
 

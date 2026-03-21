@@ -14,7 +14,8 @@ interface AuthState {
 
 export const useAuthStore = create<AuthState>((set) => ({
   user: null,
-  isAuthenticated: !!getAccessToken(),
+  // 初始化为false，避免服务端/客户端hydration不一致
+  isAuthenticated: false,
   isLoading: true,
 
   setUser: (user) => set({ user }),

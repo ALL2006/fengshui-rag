@@ -4,10 +4,8 @@
 import axios, { AxiosError, InternalAxiosRequestConfig } from 'axios'
 import { message } from 'antd'
 
-// API 基础路径（支持子路径部署）
-const BASE_URL = import.meta.env.BASE_URL
-  ? `${import.meta.env.BASE_URL}api`
-  : '/rag/api'
+// API 基础路径（生产环境固定使用 /rag/api）
+const BASE_URL = '/rag/api'
 
 // Token 存储
 const TOKEN_KEY = 'rag_access_token'
@@ -176,8 +174,7 @@ export const chatApi = {
       headers['Authorization'] = `Bearer ${token}`
     }
 
-    const baseUrl = import.meta.env.BASE_URL || '/rag/'
-    return fetch(`${baseUrl}api/chat/ask/stream`, {
+    return fetch(`/rag/api/chat/ask/stream`, {
       method: 'POST',
       headers,
       body: JSON.stringify({ question, history }),
