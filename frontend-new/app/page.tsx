@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useRef, useEffect, useCallback } from "react"
-import { Send, Loader2, Sparkles, BookOpen, Menu, User, LogOut, Sun, Moon } from "lucide-react"
+import { Send, Loader2, Sparkles, BookOpen, Menu, User, LogOut, Sun, Moon, Compass } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Card, CardContent } from "@/components/ui/card"
@@ -185,12 +185,28 @@ export default function Home() {
                 基于RAG技术的智能问答系统，为您解答风水相关问题
               </p>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-2xl mx-auto">
-                {["住宅风水", "办公风水", "命理八字"].map((topic) => (
-                  <Card key={topic} className="cursor-pointer hover:bg-muted/50 transition-colors">
-                    <CardContent className="p-4 text-center">
-                      <p className="font-medium">{topic}</p>
-                    </CardContent>
-                  </Card>
+                {[
+                  { name: "住宅风水", icon: BookOpen },
+                  { name: "办公风水", icon: BookOpen },
+                  { name: "八字排盘", icon: Compass, href: "/tools/bazi" },
+                ].map((item) => (
+                  item.href ? (
+                    <Link key={item.name} href={item.href}>
+                      <Card className="cursor-pointer hover:bg-muted/50 transition-colors">
+                        <CardContent className="p-4 text-center">
+                          <item.icon className="h-6 w-6 mx-auto mb-2 text-primary" />
+                          <p className="font-medium">{item.name}</p>
+                        </CardContent>
+                      </Card>
+                    </Link>
+                  ) : (
+                    <Card key={item.name} className="cursor-pointer hover:bg-muted/50 transition-colors">
+                      <CardContent className="p-4 text-center">
+                        <item.icon className="h-6 w-6 mx-auto mb-2 text-muted-foreground" />
+                        <p className="font-medium">{item.name}</p>
+                      </CardContent>
+                    </Card>
+                  )
                 ))}
               </div>
             </div>
