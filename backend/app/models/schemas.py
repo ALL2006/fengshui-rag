@@ -113,3 +113,109 @@ class BaziAnalyzeResponse(BaseModel):
     chart_id: str
     analysis: Dict[str, Any]
     sources: List[Dict[str, str]]
+
+
+# ==================== 用户相关 schemas ====================
+
+class UserProfileResponse(BaseModel):
+    """用户信息响应"""
+    id: str
+    username: str
+    email: Optional[str] = None
+    role: str
+    is_active: bool
+    created_at: datetime
+    last_login: Optional[datetime] = None
+    stats: Dict[str, int] = {}  # {questions: 0, charts: 0, favorites: 0}
+
+
+class UserProfileUpdate(BaseModel):
+    """用户信息更新"""
+    email: Optional[str] = None
+
+
+class ChartHistoryResponse(BaseModel):
+    """排盘历史响应"""
+    id: str
+    chart_type: str
+    name: Optional[str] = None
+    chart_data: Dict[str, Any]
+    created_at: datetime
+
+
+class ChartHistoryListResponse(BaseModel):
+    """排盘历史列表响应"""
+    total: int
+    page: int
+    page_size: int
+    items: List[ChartHistoryResponse]
+
+
+class UserFavoriteResponse(BaseModel):
+    """用户收藏响应"""
+    id: str
+    target_type: str
+    target_id: str
+    title: Optional[str] = None
+    created_at: datetime
+
+
+class UserFavoriteListResponse(BaseModel):
+    """用户收藏列表响应"""
+    total: int
+    items: List[UserFavoriteResponse]
+
+
+class UserFavoriteCreate(BaseModel):
+    """创建收藏请求"""
+    target_type: str  # knowledge/case/chart
+    target_id: str
+    title: Optional[str] = None
+
+
+class UserSettingsResponse(BaseModel):
+    """用户设置响应"""
+    theme: str
+    notifications_enabled: bool
+    language: str
+    updated_at: datetime
+
+
+class UserSettingsUpdate(BaseModel):
+    """用户设置更新"""
+    theme: Optional[str] = None
+    notifications_enabled: Optional[bool] = None
+    language: Optional[str] = None
+
+
+# ==================== 管理后台 schemas ====================
+
+class AdminUserResponse(BaseModel):
+    """管理员用户响应"""
+    id: str
+    username: str
+    email: Optional[str] = None
+    role: str
+    is_active: bool
+    created_at: datetime
+    last_login: Optional[datetime] = None
+    chart_count: int = 0
+    favorite_count: int = 0
+
+
+class AdminUserListResponse(BaseModel):
+    """管理员用户列表响应"""
+    total: int
+    page: int
+    page_size: int
+    items: List[AdminUserResponse]
+
+
+class AdminStatsResponse(BaseModel):
+    """系统统计响应"""
+    total_users: int
+    active_users: int
+    total_charts: int
+    total_favorites: int
+    users_today: int
+    charts_today: int

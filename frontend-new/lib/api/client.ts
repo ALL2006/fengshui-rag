@@ -1,4 +1,4 @@
-import { LoginResponse, LoginRequest, RegisterRequest, ChatResponse, ChatRequest, KnowledgeStatus, StreamChunk } from '@/types'
+import { LoginResponse, LoginRequest, RegisterRequest, ChatResponse, ChatRequest, KnowledgeStatus, StreamChunk, BaziChartRequest, BaziChartResponse, BaziAnalyzeRequest, BaziAnalyzeResponse, UserProfile, UserProfileUpdate, ChartHistoryListResponse, UserFavoriteListResponse, UserFavoriteCreate, UserFavorite, UserSettings, UserSettingsUpdate, AdminUserListResponse, AdminUser, AdminStats } from '@/types'
 
 const BASE_URL = '/rag/api'
 const TOKEN_KEY = 'rag_access_token'
@@ -278,5 +278,122 @@ export const knowledgeApi = {
   }> => {
     const query = taskType ? `?task_type=${taskType}` : ''
     return request(`/knowledge/tasks${query}`)
+  },
+}
+
+// 八字排盘API
+export const baziApi = {
+  // 创建八字命盘
+  createChart: async (data: BaziChartRequest): Promise<BaziChartResponse> => {
+    return request('/tools/bazi/chart', {
+      method: 'POST',
+      body: JSON.stringify(data),
+    })
+  },
+
+  // 分析八字命盘
+  analyzeChart: async (data: BaziAnalyzeRequest): Promise<BaziAnalyzeResponse> => {
+    return request('/tools/bazi/analyze', {
+      method: 'POST',
+      body: JSON.stringify(data),
+    })
+  },
+}
+
+// 用户API
+export const userApi = {
+  // 获取用户信息
+  getProfile: async (): Promise<UserProfile> => {
+    return request('/user/profile')
+  },
+
+  // 更新用户信息
+  updateProfile: async (data: UserProfileUpdate): Promise<UserProfile> => {
+    return request('/user/profile', {
+      method: 'PUT',
+      body: JSON.stringify(data),
+    })
+  },
+
+  // 获取排盘历史
+  getCharts: async (params?: { chart_type?: string; page?: number; page_size?: number }): Promise<ChartHistoryListResponse> => {
+    const query = new URLSearchParams()
+    if (params?.chart_type) query.set('chart_type', params.chart_type)
+    if (params?.page) query.set('page', params.page.toString())
+    if (params?.page_size) query.set('page_size', params.page_size.toString())
+    const queryStr = query.toString()
+    return request(`/user/charts${queryStr ? '?' + queryStr : ''}`)
+  },
+
+  // 删除排盘历史
+  deleteChart: async (chartId: string): Promise<void> => {
+    return request(`/user/charts/${chartId}`, { method: 'DELETE' })
+  },
+
+  // 获取收藏列表
+  getFavorites: async (targetType?: string): Promise<UserFavoriteListResponse> => {
+    const query = targetType ? `?target_type=${targetType}` : ''
+    return request(`/user/favorites${query}`)
+  },
+
+  // 添加收藏
+  addFavorite: async (data: UserFavoriteCreate): Promise<UserFavorite> => {
+    return request('/user/favorites', {
+      method: 'POST',
+      body: JSON.stringify(data),
+    })
+  },
+
+  // 删除收藏
+  removeFavorite: async (favoriteId: string): Promise<void> => {
+    return request(`/user/favorites/${favoriteId}`, { method: 'DELETE' })
+  },
+
+  // 获取用户设置
+  getSettings: async (): Promise<UserSettings> => {
+    return request('/user/settings')
+  },
+
+  // 更新用户设置
+  updateSettings: async (data: UserSettingsUpdate): Promise<UserSettings> => {
+    return request('/user/settings', {
+      method: 'PUT',
+      body: JSON.stringify(data),
+    })
+  },
+}
+
+// 管理后台API
+export const adminApi = {
+  // 获取用户列表
+  getUsers: async (params?: { page?: number; page_size?: number; role?: string; is_active?: boolean; search?: string }): Promise<AdminUserListResponse> => {
+    const query = new URLSearchParams()
+    if (params?.page) query.set('page', params.page.toString())
+    if (params?.page_size) query.set('page_size', params.page_size.toString())
+    if (params?.role) query.set('role', params.role)
+    if (params?.is_active !== undefined) query.set('is_active', params.is_active.toString())
+    if (params?.search) query.set('search', params.search)
+    const queryStr = query.toString()
+    return request(`/admin/users${queryStr ? '?' + queryStr : ''}`)
+  },
+
+  // 获取用户详情
+  getUser: async (userId: string): Promise<AdminUser> => {
+    return request(`/admin/users/${userId}`)
+  },
+
+  // 禁用用户
+  deactivateUser: async (userId: string): Promise<void> => {
+    return request(`/admin/users/${userId}/deactivate`, { method: 'POST' })
+  },
+
+  // 激活用户
+  activateUser: async (userId: string): Promise<void> => {
+    return request(`/admin/users/${userId}/activate`, { method: 'POST' })
+  },
+
+  // 获取系统统计
+  getStats: async (): Promise<AdminStats> => {
+    return request('/admin/stats')
   },
 }

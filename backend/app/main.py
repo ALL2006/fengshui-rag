@@ -12,7 +12,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
-from app.api.endpoints import chat, knowledge, auth, bazi
+from app.api.endpoints import chat, knowledge, auth, bazi, user, admin
 from app.core.config import settings
 from app.core.exceptions import RAGException
 from app.core.logger import get_logger
@@ -233,6 +233,12 @@ app.include_router(knowledge.router, prefix="/api/knowledge", tags=["knowledge"]
 
 # 八字排盘路由
 app.include_router(bazi.router, prefix="/api/tools/bazi", tags=["tools-bazi"])
+
+# 用户接口路由
+app.include_router(user.router, prefix="/api/user", tags=["user"])
+
+# 管理后台路由
+app.include_router(admin.router, prefix="/api/admin", tags=["admin"])
 
 
 # ==================== 健康检查 ====================

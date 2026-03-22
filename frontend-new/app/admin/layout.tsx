@@ -9,16 +9,19 @@ import { Separator } from "@/components/ui/separator"
 import {
   Database,
   FileText,
-  Settings,
   Home,
   LogOut,
   Menu,
-  X
+  X,
+  Users,
+  BarChart3
 } from "lucide-react"
 import { useState } from "react"
 import { authApi } from "@/lib/api/client"
 
 const navItems = [
+  { href: "/admin/users", label: "用户管理", icon: Users },
+  { href: "/admin/stats", label: "数据统计", icon: BarChart3 },
   { href: "/admin/knowledge", label: "知识库管理", icon: Database },
   { href: "/admin/documents", label: "文档管理", icon: FileText },
 ]
