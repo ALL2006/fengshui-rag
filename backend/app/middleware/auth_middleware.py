@@ -1,73 +1,44 @@
 """
 JWT 认证中间件
+使用数据库存储用户信息
 """
 from typing import Optional
 
-from fastapi import Depends, HTTPException, status
+from fastapi import Depends
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
+from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.database import get_db
 from app.core.exceptions import AuthenticationError, PermissionDeniedError
 from app.core.security import TokenManager
+from app.core.logger import get_logger
 from app.models.user import UserInDB, UserRole
+from app.repositories.user_repository import UserRepository
+
+logger = get_logger(__name__)
 
 # HTTP Bearer 认证方案
 security = HTTPBearer(auto_error=False)
 
-# 模拟用户数据库（生产环境应使用真实数据库）
-# TODO: 替换为真实的数据库存储
-_fake_users_db: dict = {}
-
-
-def get_user_db() -> dict:
-    """获取用户数据库"""
-    return _fake_users_db
-
-
-def init_default_users():
-    """初始化默认用户"""
-    from app.core.security import PasswordManager
-
-    if "admin" not in _fake_users_db:
-        _fake_users_db["admin"] = UserInDB(
-            id="1",
-            username="admin",
-            email="admin@example.com",
-            hashed_password=PasswordManager.hash_password("admin123"),
-            role=UserRole.ADMIN,
-            is_active=True
-        )
-
-    if "user" not in _fake_users_db:
-        _fake_users_db["user"] = UserInDB(
-            id="2",
-            username="user",
-            email="user@example.com",
-            hashed_password=PasswordManager.hash_password("user123"),
-            role=UserRole.USER,
-            is_active=True
-        )
-
-
-def get_user_by_username(username: str) -> Optional[UserInDB]:
-    """根据用户名获取用户"""
-    return _fake_users_db.get(username)
-
-
-def get_user_by_id(user_id: str) -> Optional[UserInDB]:
-    """根据用户ID获取用户"""
-    for user in _fake_users_db.values():
-        if user.id == user_id:
-            return user
-    return None
-
 
 async def get_current_user(
-    credentials: Optional[HTTPAuthorizationCredentials] = Depends(security)
+    credentials: Optional[HTTPAuthorizationCredentials] = Depends(security),
+    db: AsyncSession = Depends(get_db)
 ) -> UserInDB:
     """
     获取当前用户（依赖注入）
 
     从请求头中提取 Bearer Token，验证并返回用户信息
+
+    Args:
+        credentials: HTTP Bearer 凭据
+        db: 数据库会话
+
+    Returns:
+        UserInDB: 当前用户
+
+    Raises:
+        AuthenticationError: 认证失败
     """
     if credentials is None:
         raise AuthenticationError("未提供认证令牌")
@@ -83,8 +54,10 @@ async def get_current_user(
         if not user_id:
             raise AuthenticationError("无效的令牌载荷")
 
-        # 获取用户
-        user = get_user_by_id(user_id)
+        # 从数据库获取用户
+        repo = UserRepository(db)
+        user = await repo.get_by_id(user_id)
+
         if not user:
             raise AuthenticationError("用户不存在")
 
@@ -93,6 +66,7 @@ async def get_current_user(
     except Exception as e:
         if isinstance(e, (AuthenticationError, PermissionDeniedError)):
             raise
+        logger.warning(f"认证失败: {e}")
         raise AuthenticationError(f"认证失败: {str(e)}")
 
 
@@ -103,6 +77,15 @@ async def get_current_active_user(
     获取当前活跃用户
 
     确保用户已被激活
+
+    Args:
+        current_user: 当前用户
+
+    Returns:
+        UserInDB: 活跃用户
+
+    Raises:
+        AuthenticationError: 用户已被禁用
     """
     if not current_user.is_active:
         raise AuthenticationError("用户已被禁用")
@@ -117,6 +100,15 @@ async def require_admin(
     要求管理员权限
 
     确保当前用户是管理员
+
+    Args:
+        current_user: 当前活跃用户
+
+    Returns:
+        UserInDB: 管理员用户
+
+    Raises:
+        PermissionDeniedError: 需要管理员权限
     """
     if current_user.role != UserRole.ADMIN:
         raise PermissionDeniedError("需要管理员权限")
@@ -125,17 +117,57 @@ async def require_admin(
 
 
 async def get_optional_user(
-    credentials: Optional[HTTPAuthorizationCredentials] = Depends(security)
+    credentials: Optional[HTTPAuthorizationCredentials] = Depends(security),
+    db: AsyncSession = Depends(get_db)
 ) -> Optional[UserInDB]:
     """
     可选的用户认证
 
     如果提供了 Token 则验证，否则返回 None
+
+    Args:
+        credentials: HTTP Bearer 凭据
+        db: 数据库会话
+
+    Returns:
+        Optional[UserInDB]: 用户或 None
     """
     if credentials is None:
         return None
 
     try:
-        return await get_current_user(credentials)
+        return await get_current_user(credentials, db)
     except Exception:
         return None
+
+
+# ==================== 辅助函数（用于非依赖注入场景）====================
+
+async def get_user_by_username(db: AsyncSession, username: str) -> Optional[UserInDB]:
+    """
+    根据用户名获取用户
+
+    Args:
+        db: 数据库会话
+        username: 用户名
+
+    Returns:
+        UserInDB 或 None
+    """
+    repo = UserRepository(db)
+    return await repo.get_by_username(username)
+
+
+async def get_user_by_id(db: AsyncSession, user_id: str) -> Optional[UserInDB]:
+    """
+    根据用户ID获取用户
+
+    Args:
+        db: 数据库会话
+        user_id: 用户ID
+
+    Returns:
+        UserInDB 或 None
+    """
+    repo = UserRepository(db)
+    return await repo.get_by_id(user_id)

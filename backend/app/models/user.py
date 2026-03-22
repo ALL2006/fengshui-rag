@@ -1,17 +1,12 @@
 """
 用户数据模型
+Pydantic 模型用于 API 和业务逻辑
 """
 from datetime import datetime
 from typing import List, Optional
 from pydantic import BaseModel, EmailStr, Field
-from enum import Enum
 
-
-class UserRole(str, Enum):
-    """用户角色"""
-    ADMIN = "admin"
-    USER = "user"
-    GUEST = "guest"
+from app.models.db_user import UserRole  # 从数据库模型导入枚举，保持一致
 
 
 class UserBase(BaseModel):

@@ -99,6 +99,10 @@ class Settings(BaseSettings):
     RERANK_TOP_N: int = 5  # rerank后返回的文档数
     COHERE_API_KEY: str = ""  # Cohere API密钥
 
+    # ==================== 数据库配置 ====================
+    DATABASE_URL: Optional[str] = None  # None 表示使用默认 SQLite
+    DATABASE_ECHO: bool = False  # 是否打印 SQL 语句
+
     class Config:
         env_file = ".env"
         env_file_encoding = "utf-8"

@@ -4,6 +4,8 @@ RAG 系统主入口
 import asyncio
 from contextlib import asynccontextmanager
 from typing import Dict, Any
+from datetime import datetime
+import uuid
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -13,6 +15,9 @@ from fastapi.staticfiles import StaticFiles
 from app.api.endpoints import chat, knowledge, auth
 from app.core.config import settings
 from app.core.exceptions import RAGException
+from app.core.logger import get_logger
+
+logger = get_logger(__name__)
 
 # 全局服务实例
 _services: Dict[str, Any] = {}
@@ -99,13 +104,51 @@ async def warmup_services():
 async def lifespan(app: FastAPI):
     """应用生命周期管理"""
     # 启动时
-    print(f"启动 {settings.APP_NAME} v{settings.APP_VERSION}")
-    print(f"Debug 模式: {settings.DEBUG}")
+    logger.info(f"启动 {settings.APP_NAME} v{settings.APP_VERSION}")
+    logger.info(f"Debug 模式: {settings.DEBUG}")
 
-    # 初始化默认用户
-    from app.middleware.auth_middleware import init_default_users
-    init_default_users()
-    print("默认用户初始化完成")
+    # 初始化数据库
+    from app.core.database import init_db, async_session
+    from app.repositories.user_repository import UserRepository
+    from app.models.user import UserInDB, UserRole
+    from app.core.security import PasswordManager
+
+    await init_db()
+    logger.info("数据库初始化完成")
+
+    # 创建默认用户（如果不存在）
+    async with async_session() as db:
+        repo = UserRepository(db)
+
+        # 创建管理员账户
+        if not await repo.get_by_username("admin"):
+            admin_user = UserInDB(
+                id=str(uuid.uuid4()),
+                username="admin",
+                email="admin@example.com",
+                hashed_password=PasswordManager.hash_password("admin123"),
+                role=UserRole.ADMIN,
+                is_active=True,
+                created_at=datetime.utcnow()
+            )
+            await repo.create(admin_user)
+            logger.info("默认管理员账户创建成功: admin / admin123")
+
+        # 创建普通用户账户
+        if not await repo.get_by_username("user"):
+            normal_user = UserInDB(
+                id=str(uuid.uuid4()),
+                username="user",
+                email="user@example.com",
+                hashed_password=PasswordManager.hash_password("user123"),
+                role=UserRole.USER,
+                is_active=True,
+                created_at=datetime.utcnow()
+            )
+            await repo.create(normal_user)
+            logger.info("默认用户账户创建成功: user / user123")
+
+    logger.info("默认用户初始化完成")
 
     # 预热服务（可选，在后台执行）
     asyncio.create_task(warmup_services())
@@ -113,10 +156,15 @@ async def lifespan(app: FastAPI):
     yield
 
     # 关闭时
-    print("正在关闭服务...")
+    logger.info("正在关闭服务...")
+
+    # 关闭数据库连接
+    from app.core.database import close_db
+    await close_db()
+
     # 清理资源
     _services.clear()
-    print("服务已关闭")
+    logger.info("服务已关闭")
 
 
 # 创建 FastAPI 应用

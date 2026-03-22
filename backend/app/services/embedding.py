@@ -19,6 +19,36 @@ class EmbeddingService:
 
     _instance: Optional["EmbeddingService"] = None
 
+    # API 限制
+    MAX_BATCH_SIZE = 20  # 每批最大文本数（保守估计）
+    MAX_TEXT_LENGTH = 4000  # 单文本最大字符数（保守估计）
+    REQUEST_DELAY = 0.5  # 请求间隔（秒）
+
+    def _clean_text(self, text: str) -> str:
+        """清理文本，移除可能导致 API 错误的字符"""
+        import re
+
+        if not text:
+            return ""
+
+        # 移除控制字符（保留换行和制表符）
+        text = ''.join(char for char in text if ord(char) >= 32 or char in '\n\t')
+
+        # 移除零宽字符
+        text = re.sub(r'[\u200b-\u200f\u2028-\u202f\ufeff]', '', text)
+
+        # 移除其他特殊 Unicode 字符
+        text = re.sub(r'[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f]', '', text)
+
+        # 规范化空白字符
+        text = re.sub(r'[ \t]+', ' ', text)
+        text = re.sub(r'\n{3,}', '\n\n', text)
+
+        # 移除可能导致问题的字符
+        text = text.replace('\r', '')
+
+        return text.strip()
+
     def __new__(cls):
         """单例模式"""
         if cls._instance is None:
@@ -48,13 +78,50 @@ class EmbeddingService:
         异步嵌入文本列表
 
         使用智谱 AI Embedding-3 API
+        支持分批处理、文本清理和截断
         """
+        import asyncio
+
         if not self.api_key:
             raise ValueError("智谱 AI API Key 未配置")
 
-        # 批量请求（智谱 API 支持批量）
-        embeddings = await self._call_zhipu_api(texts)
-        return embeddings
+        # 清理并截断文本
+        cleaned_texts = []
+        for t in texts:
+            cleaned = self._clean_text(t)
+            if len(cleaned) > self.MAX_TEXT_LENGTH:
+                cleaned = cleaned[:self.MAX_TEXT_LENGTH]
+            # 确保文本不为空
+            if not cleaned.strip():
+                cleaned = " "  # 用空格占位
+            cleaned_texts.append(cleaned)
+
+        # 分批处理
+        all_embeddings = []
+        for i in range(0, len(cleaned_texts), self.MAX_BATCH_SIZE):
+            batch = cleaned_texts[i:i + self.MAX_BATCH_SIZE]
+
+            # 添加请求间隔，避免速率限制
+            if i > 0:
+                await asyncio.sleep(self.REQUEST_DELAY)
+
+            try:
+                batch_embeddings = await self._call_zhipu_api(batch)
+                all_embeddings.extend(batch_embeddings)
+            except Exception as e:
+                # 批量失败时，逐个重试
+                logger.warning(f"批量嵌入失败，尝试逐个处理: {e}")
+                for text in batch:
+                    try:
+                        single_emb = await self._call_zhipu_api([text])
+                        all_embeddings.extend(single_emb)
+                        await asyncio.sleep(self.REQUEST_DELAY)
+                    except Exception as e2:
+                        # 单个也失败，用零向量占位
+                        logger.error(f"单个文本嵌入失败: {e2}")
+                        all_embeddings.append([0.0] * 2048)
+
+        return all_embeddings
 
     async def _call_zhipu_api(self, texts: List[str]) -> List[List[float]]:
         """调用智谱 AI 嵌入 API"""

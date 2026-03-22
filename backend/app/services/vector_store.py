@@ -194,7 +194,7 @@ class VectorStore:
             name=self.collection_name,
             metadata={"description": "Feng Shui Knowledge Base"}
         )
-        print("✓ 向量库已清空")
+        print("[OK] Vector store cleared")
 
     async def delete_by_source(self, source_file: str) -> int:
         """删除指定来源的所有文档"""

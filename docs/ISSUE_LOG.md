@@ -294,6 +294,79 @@ await chatApi.askStream(
 
 ---
 
+## 2026-03-21 认证系统数据库改造
+
+### 任务：用户数据持久化
+
+**背景**：
+原认证系统使用内存字典存储用户数据，服务重启后用户数据丢失。
+
+**改造方案**：
+使用 SQLAlchemy + SQLite 替代内存存储。
+
+**技术选型**：
+- ORM: SQLAlchemy 2.0 (异步支持)
+- 数据库: SQLite + aiosqlite (轻量级)
+- 迁移: Alembic
+
+**改动文件**：
+
+| 操作 | 文件 | 说明 |
+|-----|------|------|
+| 新建 | `app/core/database.py` | 数据库连接配置 |
+| 新建 | `app/models/db_user.py` | SQLAlchemy 用户模型 |
+| 新建 | `app/repositories/user_repository.py` | 用户数据访问层 |
+| 重写 | `app/middleware/auth_middleware.py` | 使用数据库替代内存 |
+| 修改 | `app/api/endpoints/auth.py` | 注入数据库依赖 |
+| 修改 | `app/main.py` | 添加数据库初始化 |
+| 修改 | `app/core/config.py` | 添加数据库配置 |
+| 修改 | `app/models/user.py` | 导入 UserRole 枚举 |
+| 修改 | `requirements.txt` | 添加数据库依赖 |
+
+**部署命令**：
+```bash
+# 1. 安装依赖
+pip install sqlalchemy==2.0.25 aiosqlite==0.19.0 alembic==1.13.1
+
+# 2. 上传代码后重启服务
+pkill -f 'uvicorn.*8001'
+cd /var/www/rag/backend
+nohup venv/bin/python3 -m uvicorn app.main:app --host 127.0.0.1 --port 8001 > /var/www/rag/logs/backend.log 2>&1 &
+```
+
+**验证结果**：
+```
+| 测试项 | 结果 |
+|-------|------|
+| 管理员登录 (admin/admin123) | OK |
+| 普通用户登录 (user/user123) | OK |
+| 新用户注册 (testuser) | OK |
+| 新用户登录 | OK |
+| 数据库文件创建 | OK |
+```
+
+**数据库位置**：
+```
+/var/www/rag/users.db (16KB)
+```
+
+**启动日志**：
+```
+2026-03-21 14:28:06 | INFO | 启动 Feng Shui AI RAG System v2.0.0
+2026-03-21 14:28:06 | INFO | 数据库初始化完成: /var/www/rag/users.db
+2026-03-21 14:28:06 | INFO | 默认用户初始化完成
+```
+
+**关键改进**：
+1. 用户数据持久化，服务重启不丢失
+2. API 接口完全兼容，前端无需修改
+3. 支持平滑迁移到 PostgreSQL/MySQL
+4. 使用 Repository 模式，代码结构更清晰
+
+**详细文档**：`docs/AI_HANDOVER_V3.md`
+
+---
+
 ## 问题排查 Checklist
 
 当遇到构建或部署问题时，按以下顺序检查：

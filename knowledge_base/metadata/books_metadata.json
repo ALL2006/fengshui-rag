@@ -1,0 +1,368 @@
+{
+  "generated_at": "2026-03-22T09:07:51.918321",
+  "stats": {
+    "total_books": 28,
+    "total_files": 132,
+    "merged_books": 14,
+    "single_books": 14,
+    "errors": []
+  },
+  "books": [
+    {
+      "title": "《七政四余》",
+      "category": "命理",
+      "char_count": 82457,
+      "source_files": [
+        "《七政四余》.md",
+        "《七政四余》_part01.md",
+        "《七政四余》_part02.md",
+        "《七政四余》_part03.md",
+        "《七政四余》_part04.md",
+        "《七政四余》_part05.md"
+      ],
+      "output_file": "《七政四余》.md"
+    },
+    {
+      "title": "周易译注",
+      "category": "易学",
+      "char_count": 565339,
+      "source_files": [
+        "周易译注_part16.md",
+        "周易译注_part04.md",
+        "周易译注_part03.md",
+        "周易译注_part01.md",
+        "周易译注_part02.md",
+        "周易译注_part05.md",
+        "周易译注_part07.md",
+        "周易译注_part08.md",
+        "周易译注_part06.md",
+        "周易译注_part09.md",
+        "周易译注_part10.md",
+        "周易译注_part11.md",
+        "周易译注_part12.md",
+        "周易译注_part14.md",
+        "周易译注_part13.md",
+        "周易译注_part15.md"
+      ],
+      "output_file": "周易译注.md"
+    },
+    {
+      "title": "《六壬神课》",
+      "category": "六壬",
+      "char_count": 128146,
+      "source_files": [
+        "《六壬神课》_part01.md",
+        "《六壬神课》_part02.md",
+        "《六壬神课》_part03.md",
+        "《六壬神课》_part04.md",
+        "《六壬神课》_part05.md",
+        "《六壬神课》_part06.md",
+        "《六壬神课》_part07.md"
+      ],
+      "output_file": "《六壬神课》.md"
+    },
+    {
+      "title": "《周易》",
+      "category": "易学",
+      "char_count": 448333,
+      "source_files": [
+        "《周易》_part01.md",
+        "《周易》_part02.md",
+        "《周易》_part12.md",
+        "《周易》_part09.md",
+        "《周易》_part07.md",
+        "《周易》_part03.md",
+        "《周易》_part11.md",
+        "《周易》_part04.md",
+        "《周易》_part15.md",
+        "《周易》_part08.md",
+        "《周易》_part05.md",
+        "《周易》_part06.md",
+        "《周易》_part10.md",
+        "《周易》_part14.md",
+        "《周易》_part13.md"
+      ],
+      "output_file": "《周易》.md"
+    },
+    {
+      "title": "《大六壬銀河棹正附集》",
+      "category": "六壬",
+      "char_count": 74479,
+      "source_files": [
+        "《大六壬銀河棹正附集》_part05.md",
+        "《大六壬銀河棹正附集》_part03.md",
+        "《大六壬銀河棹正附集》_part04.md",
+        "《大六壬銀河棹正附集》_part02.md",
+        "《大六壬銀河棹正附集》_part01.md"
+      ],
+      "output_file": "《大六壬銀河棹正附集》.md"
+    },
+    {
+      "title": "《太乙神数预测》",
+      "category": "太乙",
+      "char_count": 172759,
+      "source_files": [
+        "《太乙神数预测》_part02.md",
+        "《太乙神数预测》_part03.md",
+        "《太乙神数预测》_part01.md"
+      ],
+      "output_file": "《太乙神数预测》.md"
+    },
+    {
+      "title": "《庄子》",
+      "category": "道家",
+      "char_count": 511220,
+      "source_files": [
+        "《庄子》_part01.md",
+        "《庄子》_part02.md",
+        "《庄子》_part04.md",
+        "《庄子》_part03.md",
+        "《庄子》_part05.md",
+        "《庄子》_part06.md",
+        "《庄子》_part07.md",
+        "《庄子》_part08.md",
+        "《庄子》_part09.md",
+        "《庄子》_part10.md",
+        "《庄子》_part11.md",
+        "《庄子》_part12.md",
+        "《庄子》_part13.md"
+      ],
+      "output_file": "《庄子》.md"
+    },
+    {
+      "title": "《子平真诠》",
+      "category": "命理",
+      "char_count": 32476,
+      "source_files": [
+        "《子平真诠》_part02.md",
+        "《子平真诠》_part01.md"
+      ],
+      "output_file": "《子平真诠》.md"
+    },
+    {
+      "title": "《渊海子平》",
+      "category": "命理",
+      "char_count": 426495,
+      "source_files": [
+        "《渊海子平》_part02.md",
+        "《渊海子平》_part01.md",
+        "《渊海子平》_part03.md",
+        "《渊海子平》_part04.md",
+        "《渊海子平》_part05.md",
+        "《渊海子平》_part06.md",
+        "《渊海子平》_part07.md",
+        "《渊海子平》_part08.md",
+        "《渊海子平》_part09.md",
+        "《渊海子平》_part11.md",
+        "《渊海子平》_part10.md",
+        "《渊海子平》_part15.md",
+        "《渊海子平》_part14.md",
+        "《渊海子平》_part12.md",
+        "《渊海子平》_part13.md"
+      ],
+      "output_file": "《渊海子平》.md"
+    },
+    {
+      "title": "《疑龙经》",
+      "category": "风水",
+      "char_count": 10957,
+      "source_files": [
+        "《疑龙经》.md"
+      ],
+      "output_file": "《疑龙经》.md"
+    },
+    {
+      "title": "《神峰通考》",
+      "category": "命理",
+      "char_count": 165730,
+      "source_files": [
+        "《神峰通考》_part01.md",
+        "《神峰通考》_part02.md",
+        "《神峰通考》_part05.md",
+        "《神峰通考》_part07.md",
+        "《神峰通考》_part04.md",
+        "《神峰通考》_part03.md",
+        "《神峰通考》_part08.md",
+        "《神峰通考》_part06.md"
+      ],
+      "output_file": "《神峰通考》.md"
+    },
+    {
+      "title": "《绘图地理五诀》",
+      "category": "风水",
+      "char_count": 142898,
+      "source_files": [
+        "《绘图地理五诀》_part02.md",
+        "《绘图地理五诀》_part01.md",
+        "《绘图地理五诀》_part04.md",
+        "《绘图地理五诀》_part03.md"
+      ],
+      "output_file": "《绘图地理五诀》.md"
+    },
+    {
+      "title": "《紫微斗数全书》四卷",
+      "category": "命理",
+      "char_count": 25764,
+      "source_files": [
+        "《紫微斗数全书》四卷.md"
+      ],
+      "output_file": "《紫微斗数全书》四卷.md"
+    },
+    {
+      "title": "《葬书》",
+      "category": "风水",
+      "char_count": 428962,
+      "source_files": [
+        "《葬书》_part01.md",
+        "《葬书》_part05.md",
+        "《葬书》_part04.md",
+        "《葬书》_part06.md",
+        "《葬书》_part02.md",
+        "《葬书》_part07.md",
+        "《葬书》_part03.md",
+        "《葬书》_part08.md",
+        "《葬书》_part10.md",
+        "《葬书》_part09.md",
+        "《葬书》_part11.md",
+        "《葬书》_part12.md"
+      ],
+      "output_file": "《葬书》.md"
+    },
+    {
+      "title": "《阴宅集要》",
+      "category": "风水",
+      "char_count": 99643,
+      "source_files": [
+        "《阴宅集要》_part02.md",
+        "《阴宅集要》_part01.md"
+      ],
+      "output_file": "《阴宅集要》.md"
+    },
+    {
+      "title": "皇极经世书",
+      "category": "易学",
+      "char_count": 339706,
+      "source_files": [
+        "皇极经世书_part01.md",
+        "皇极经世书_part02.md",
+        "皇极经世书_part04.md",
+        "皇极经世书_part05.md",
+        "皇极经世书_part03.md",
+        "皇极经世书_part06.md",
+        "皇极经世书_part07.md",
+        "皇极经世书_part09.md",
+        "皇极经世书_part08.md",
+        "皇极经世书_part10.md"
+      ],
+      "output_file": "皇极经世书.md"
+    },
+    {
+      "title": "《梅花易数》",
+      "category": "易学",
+      "char_count": 45949,
+      "source_files": [
+        "《梅花易数》.md"
+      ],
+      "output_file": "《梅花易数》.md"
+    },
+    {
+      "title": "《增删卜易》",
+      "category": "奇门",
+      "char_count": 279188,
+      "source_files": [
+        "《增删卜易》.md"
+      ],
+      "output_file": "《增删卜易》.md"
+    },
+    {
+      "title": "《三命通会》",
+      "category": "命理",
+      "char_count": 229018,
+      "source_files": [
+        "《三命通会》.md"
+      ],
+      "output_file": "《三命通会》.md"
+    },
+    {
+      "title": "《滴天髓》",
+      "category": "命理",
+      "char_count": 141245,
+      "source_files": [
+        "《滴天髓》.md"
+      ],
+      "output_file": "《滴天髓》.md"
+    },
+    {
+      "title": "《穷通宝鉴》",
+      "category": "命理",
+      "char_count": 33681,
+      "source_files": [
+        "《穷通宝鉴》.md"
+      ],
+      "output_file": "《穷通宝鉴》.md"
+    },
+    {
+      "title": "《道德经》原文（帛书版）",
+      "category": "道家",
+      "char_count": 8073,
+      "source_files": [
+        "《道德经》原文（帛书版）.md"
+      ],
+      "output_file": "《道德经》原文（帛书版）.md"
+    },
+    {
+      "title": "《火珠林》",
+      "category": "奇门",
+      "char_count": 30057,
+      "source_files": [
+        "《火珠林》.md"
+      ],
+      "output_file": "《火珠林》.md"
+    },
+    {
+      "title": "《命理約言》",
+      "category": "命理",
+      "char_count": 58347,
+      "source_files": [
+        "《命理約言》_converted.md"
+      ],
+      "output_file": "《命理約言》.md"
+    },
+    {
+      "title": "金匮要略原文",
+      "category": "中医",
+      "char_count": 17081,
+      "source_files": [
+        "金匮要略原文.md"
+      ],
+      "output_file": "金匮要略原文.md"
+    },
+    {
+      "title": "紫微斗数全书",
+      "category": "命理",
+      "char_count": 171022,
+      "source_files": [
+        "紫微斗数全书.md"
+      ],
+      "output_file": "紫微斗数全书.md"
+    },
+    {
+      "title": "周易尚氏学",
+      "category": "易学",
+      "char_count": 197209,
+      "source_files": [
+        "周易尚氏学.md"
+      ],
+      "output_file": "周易尚氏学.md"
+    },
+    {
+      "title": "《奇门遁甲秘笈大全》(诸葛武候) ",
+      "category": "奇门",
+      "char_count": 124062,
+      "source_files": [
+        "《奇门遁甲秘笈大全》(诸葛武候) _converted.md"
+      ],
+      "output_file": "《奇门遁甲秘笈大全》(诸葛武候) .md"
+    }
+  ]
+}

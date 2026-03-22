@@ -50,3 +50,7 @@ frontend/node_modules/
 # Claude 相关
 .claude/
 memory/
+
+# Large PDF files
+knowledge_base/raw/books/image_pdf/*.pdf
+knowledge_base/raw/books/text_pdf/*.pdf
