@@ -51,3 +51,65 @@ class DocumentChunk(BaseModel):
 class ProcessingResult(BaseModel):
     chunks: List[DocumentChunk]
     chunks_count: int
+
+# ==================== 八字排盘 schemas ====================
+
+class BaziChartRequest(BaseModel):
+    """八字排盘请求"""
+    name: Optional[str] = None
+    gender: str  # male/female
+    birth_type: str = 'solar'  # solar/lunar
+    birth_year: int
+    birth_month: int
+    birth_day: int
+    birth_hour: int  # 0-23
+    birth_minute: int = 0
+
+class PillarInfo(BaseModel):
+    """柱信息"""
+    stem: str
+    branch: str
+    nayin: str
+    wuxing: Optional[str] = None
+    ten_god: Optional[str] = None
+    is_day_master: Optional[bool] = False
+
+class ShenshaInfo(BaseModel):
+    """神煞信息"""
+    name: str
+    position: str
+
+class DayunInfo(BaseModel):
+    """大运信息"""
+    order: int
+    stem: str
+    branch: str
+    age_range: str
+
+class LiunianInfo(BaseModel):
+    """流年信息"""
+    stem: str
+    branch: str
+
+class BaziChartResponse(BaseModel):
+    """八字排盘响应"""
+    chart_id: str
+    basic_info: Dict[str, Any]
+    four_pillars: Dict[str, Any]
+    five_elements: Dict[str, int]
+    ten_gods: Dict[str, str]
+    shensha: List[ShenshaInfo]
+    dayun: List[DayunInfo]
+    liunian: Dict[str, LiunianInfo]
+
+class BaziAnalyzeRequest(BaseModel):
+    """八字分析请求"""
+    chart_id: Optional[str] = None
+    birth_data: Optional[BaziChartRequest] = None
+    analysis_type: str = 'full'  # full/basic/career/marriage
+
+class BaziAnalyzeResponse(BaseModel):
+    """八字分析响应"""
+    chart_id: str
+    analysis: Dict[str, Any]
+    sources: List[Dict[str, str]]
