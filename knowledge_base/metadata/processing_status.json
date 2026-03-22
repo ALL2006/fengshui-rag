@@ -1,0 +1,446 @@
+{
+  "version": "1.0",
+  "last_full_rebuild": "2026-03-22T09:55:48.506567",
+  "books": {
+    "《七政四余》": {
+      "source_files": [
+        "《七政四余》.md",
+        "《七政四余》_part01.md",
+        "《七政四余》_part02.md",
+        "《七政四余》_part03.md",
+        "《七政四余》_part04.md",
+        "《七政四余》_part05.md"
+      ],
+      "source_hash": "470d20f66342fae6b089252cad67b20a",
+      "status": "indexed",
+      "cleaned_at": "2026-03-22T09:55:51.781622",
+      "indexed_at": "2026-03-22T09:56:01.475767",
+      "chunk_count": 57,
+      "char_count": 82457,
+      "error": null
+    },
+    "周易译注": {
+      "source_files": [
+        "周易译注_part01.md",
+        "周易译注_part02.md",
+        "周易译注_part03.md",
+        "周易译注_part04.md",
+        "周易译注_part05.md",
+        "周易译注_part06.md",
+        "周易译注_part07.md",
+        "周易译注_part08.md",
+        "周易译注_part09.md",
+        "周易译注_part10.md",
+        "周易译注_part11.md",
+        "周易译注_part12.md",
+        "周易译注_part13.md",
+        "周易译注_part14.md",
+        "周易译注_part15.md",
+        "周易译注_part16.md"
+      ],
+      "source_hash": "de09d80fecf1eb2931eaf2e8defa17a9",
+      "status": "indexed",
+      "cleaned_at": "2026-03-22T09:55:51.811944",
+      "indexed_at": "2026-03-22T11:00:12.032901",
+      "chunk_count": 802,
+      "char_count": 565339,
+      "error": null
+    },
+    "《六壬神课》": {
+      "source_files": [
+        "《六壬神课》_part01.md",
+        "《六壬神课》_part02.md",
+        "《六壬神课》_part03.md",
+        "《六壬神课》_part04.md",
+        "《六壬神课》_part05.md",
+        "《六壬神课》_part06.md",
+        "《六壬神课》_part07.md"
+      ],
+      "source_hash": "fac96f2ee79d64050b3d204e93fec803",
+      "status": "indexed",
+      "cleaned_at": "2026-03-22T09:55:51.824134",
+      "indexed_at": "2026-03-22T10:15:32.739586",
+      "chunk_count": 301,
+      "char_count": 128146,
+      "error": null
+    },
+    "《周易》": {
+      "source_files": [
+        "《周易》_part01.md",
+        "《周易》_part02.md",
+        "《周易》_part03.md",
+        "《周易》_part04.md",
+        "《周易》_part05.md",
+        "《周易》_part06.md",
+        "《周易》_part07.md",
+        "《周易》_part08.md",
+        "《周易》_part09.md",
+        "《周易》_part10.md",
+        "《周易》_part11.md",
+        "《周易》_part12.md",
+        "《周易》_part13.md",
+        "《周易》_part14.md",
+        "《周易》_part15.md"
+      ],
+      "source_hash": "055bab87d72f89eb74cdbb25ce3adc14",
+      "status": "indexed",
+      "cleaned_at": "2026-03-22T09:55:51.849653",
+      "indexed_at": "2026-03-22T10:19:28.111044",
+      "chunk_count": 1409,
+      "char_count": 448333,
+      "error": null
+    },
+    "《大六壬銀河棹正附集》": {
+      "source_files": [
+        "《大六壬銀河棹正附集》_part01.md",
+        "《大六壬銀河棹正附集》_part02.md",
+        "《大六壬銀河棹正附集》_part03.md",
+        "《大六壬銀河棹正附集》_part04.md",
+        "《大六壬銀河棹正附集》_part05.md"
+      ],
+      "source_hash": "3854791a02613270969eb14f19c5e8a5",
+      "status": "indexed",
+      "cleaned_at": "2026-03-22T09:55:51.859640",
+      "indexed_at": "2026-03-22T10:20:14.894846",
+      "chunk_count": 16,
+      "char_count": 74479,
+      "error": null
+    },
+    "《太乙神数预测》": {
+      "source_files": [
+        "《太乙神数预测》_part01.md",
+        "《太乙神数预测》_part02.md",
+        "《太乙神数预测》_part03.md"
+      ],
+      "source_hash": "7188e0963136029c8af1276684fda600",
+      "status": "indexed",
+      "cleaned_at": "2026-03-22T09:55:51.873645",
+      "indexed_at": "2026-03-22T10:22:10.864755",
+      "chunk_count": 404,
+      "char_count": 172759,
+      "error": null
+    },
+    "《庄子》": {
+      "source_files": [
+        "《庄子》_part01.md",
+        "《庄子》_part02.md",
+        "《庄子》_part03.md",
+        "《庄子》_part04.md",
+        "《庄子》_part05.md",
+        "《庄子》_part06.md",
+        "《庄子》_part07.md",
+        "《庄子》_part08.md",
+        "《庄子》_part09.md",
+        "《庄子》_part10.md",
+        "《庄子》_part11.md",
+        "《庄子》_part12.md",
+        "《庄子》_part13.md"
+      ],
+      "source_hash": "30c679607b9ba3b7b05cfdde89411415",
+      "status": "indexed",
+      "cleaned_at": "2026-03-22T09:55:51.900687",
+      "indexed_at": "2026-03-22T10:24:38.005717",
+      "chunk_count": 524,
+      "char_count": 511220,
+      "error": null
+    },
+    "《子平真诠》": {
+      "source_files": [
+        "《子平真诠》_part01.md",
+        "《子平真诠》_part02.md"
+      ],
+      "source_hash": "9b22ee4af58b05ce8bdddf8c72a2c4c6",
+      "status": "indexed",
+      "cleaned_at": "2026-03-22T09:55:51.909687",
+      "indexed_at": "2026-03-22T09:56:59.435337",
+      "chunk_count": 31,
+      "char_count": 32476,
+      "error": null
+    },
+    "《渊海子平》": {
+      "source_files": [
+        "《渊海子平》_part01.md",
+        "《渊海子平》_part02.md",
+        "《渊海子平》_part03.md",
+        "《渊海子平》_part04.md",
+        "《渊海子平》_part05.md",
+        "《渊海子平》_part06.md",
+        "《渊海子平》_part07.md",
+        "《渊海子平》_part08.md",
+        "《渊海子平》_part09.md",
+        "《渊海子平》_part10.md",
+        "《渊海子平》_part11.md",
+        "《渊海子平》_part12.md",
+        "《渊海子平》_part13.md",
+        "《渊海子平》_part14.md",
+        "《渊海子平》_part15.md"
+      ],
+      "source_hash": "cbf48f69e41b7980954b830b85e51b70",
+      "status": "indexed",
+      "cleaned_at": "2026-03-22T09:55:51.934525",
+      "indexed_at": "2026-03-22T10:28:50.691283",
+      "chunk_count": 729,
+      "char_count": 426495,
+      "error": null
+    },
+    "《疑龙经》": {
+      "source_files": [
+        "《疑龙经》.md"
+      ],
+      "source_hash": "76536fe24b234d3962f4ea035b1ad752",
+      "status": "indexed",
+      "cleaned_at": "2026-03-22T09:55:51.941524",
+      "indexed_at": "2026-03-22T09:57:06.683946",
+      "chunk_count": 16,
+      "char_count": 10957,
+      "error": null
+    },
+    "《神峰通考》": {
+      "source_files": [
+        "《神峰通考》_part01.md",
+        "《神峰通考》_part02.md",
+        "《神峰通考》_part03.md",
+        "《神峰通考》_part04.md",
+        "《神峰通考》_part05.md",
+        "《神峰通考》_part06.md",
+        "《神峰通考》_part07.md",
+        "《神峰通考》_part08.md"
+      ],
+      "source_hash": "f70baefbcb5c213ffe41eb19a46ac1d9",
+      "status": "indexed",
+      "cleaned_at": "2026-03-22T09:55:51.956030",
+      "indexed_at": "2026-03-22T10:31:31.210627",
+      "chunk_count": 232,
+      "char_count": 165730,
+      "error": null
+    },
+    "《绘图地理五诀》": {
+      "source_files": [
+        "《绘图地理五诀》_part01.md",
+        "《绘图地理五诀》_part02.md",
+        "《绘图地理五诀》_part03.md",
+        "《绘图地理五诀》_part04.md"
+      ],
+      "source_hash": "3d9c623be520e27d5af4a2eda332e7d3",
+      "status": "indexed",
+      "cleaned_at": "2026-03-22T09:55:51.968032",
+      "indexed_at": "2026-03-22T10:33:11.743120",
+      "chunk_count": 348,
+      "char_count": 142898,
+      "error": null
+    },
+    "《紫微斗数全书》四卷": {
+      "source_files": [
+        "《紫微斗数全书》四卷.md"
+      ],
+      "source_hash": "6b860c01d6ceded286c5a5a94dea5a60",
+      "status": "indexed",
+      "cleaned_at": "2026-03-22T09:55:51.975527",
+      "indexed_at": "2026-03-22T09:57:26.162814",
+      "chunk_count": 26,
+      "char_count": 25764,
+      "error": null
+    },
+    "《葬书》": {
+      "source_files": [
+        "《葬书》_part01.md",
+        "《葬书》_part02.md",
+        "《葬书》_part03.md",
+        "《葬书》_part04.md",
+        "《葬书》_part05.md",
+        "《葬书》_part06.md",
+        "《葬书》_part07.md",
+        "《葬书》_part08.md",
+        "《葬书》_part09.md",
+        "《葬书》_part10.md",
+        "《葬书》_part11.md",
+        "《葬书》_part12.md"
+      ],
+      "source_hash": "4998b81924ff77126916f06a715a9130",
+      "status": "indexed",
+      "cleaned_at": "2026-03-22T09:55:51.999991",
+      "indexed_at": "2026-03-22T10:00:56.554331",
+      "chunk_count": 1242,
+      "char_count": 428962,
+      "error": null
+    },
+    "《阴宅集要》": {
+      "source_files": [
+        "《阴宅集要》_part01.md",
+        "《阴宅集要》_part02.md"
+      ],
+      "source_hash": "e5bc928f71b3e3835a87945b774ac1dc",
+      "status": "indexed",
+      "cleaned_at": "2026-03-22T09:55:52.009990",
+      "indexed_at": "2026-03-22T10:35:06.907977",
+      "chunk_count": 127,
+      "char_count": 99643,
+      "error": null
+    },
+    "皇极经世书": {
+      "source_files": [
+        "皇极经世书_part01.md",
+        "皇极经世书_part02.md",
+        "皇极经世书_part03.md",
+        "皇极经世书_part04.md",
+        "皇极经世书_part05.md",
+        "皇极经世书_part06.md",
+        "皇极经世书_part07.md",
+        "皇极经世书_part08.md",
+        "皇极经世书_part09.md",
+        "皇极经世书_part10.md"
+      ],
+      "source_hash": "a51a702fb95a4152dbc4ecd68b161293",
+      "status": "indexed",
+      "cleaned_at": "2026-03-22T09:55:52.032523",
+      "indexed_at": "2026-03-22T10:39:07.269042",
+      "chunk_count": 387,
+      "char_count": 339706,
+      "error": null
+    },
+    "《梅花易数》": {
+      "source_files": [
+        "《梅花易数》.md"
+      ],
+      "source_hash": "054c6f58f1345733a4969e71cb9754aa",
+      "status": "indexed",
+      "cleaned_at": "2026-03-22T09:55:52.040567",
+      "indexed_at": "2026-03-22T10:01:12.343862",
+      "chunk_count": 73,
+      "char_count": 45949,
+      "error": null
+    },
+    "《增删卜易》": {
+      "source_files": [
+        "《增删卜易》.md"
+      ],
+      "source_hash": "fdbf4feaf7da302a87e957be83ebbdb2",
+      "status": "indexed",
+      "cleaned_at": "2026-03-22T09:55:52.059568",
+      "indexed_at": "2026-03-22T10:40:52.561726",
+      "chunk_count": 328,
+      "char_count": 279188,
+      "error": null
+    },
+    "《三命通会》": {
+      "source_files": [
+        "《三命通会》.md"
+      ],
+      "source_hash": "906dc3b834ca757026882602883baec3",
+      "status": "indexed",
+      "cleaned_at": "2026-03-22T09:55:52.078695",
+      "indexed_at": "2026-03-22T10:02:47.778093",
+      "chunk_count": 543,
+      "char_count": 229018,
+      "error": null
+    },
+    "《滴天髓》": {
+      "source_files": [
+        "《滴天髓》.md"
+      ],
+      "source_hash": "0057ed06152f89f6af5b5ce7f9a5e6c6",
+      "status": "indexed",
+      "cleaned_at": "2026-03-22T09:55:52.092740",
+      "indexed_at": "2026-03-22T10:45:23.037198",
+      "chunk_count": 169,
+      "char_count": 141245,
+      "error": null
+    },
+    "《穷通宝鉴》": {
+      "source_files": [
+        "《穷通宝鉴》.md"
+      ],
+      "source_hash": "b6d6518c61098922a9bc2e5fe4533b79",
+      "status": "indexed",
+      "cleaned_at": "2026-03-22T09:55:52.100740",
+      "indexed_at": "2026-03-22T10:03:00.015059",
+      "chunk_count": 53,
+      "char_count": 33681,
+      "error": null
+    },
+    "《道德经》原文（帛书版）": {
+      "source_files": [
+        "《道德经》原文（帛书版）.md"
+      ],
+      "source_hash": "ecca308d3bd43d755800430296baed10",
+      "status": "indexed",
+      "cleaned_at": "2026-03-22T09:55:52.107750",
+      "indexed_at": "2026-03-22T10:03:05.019147",
+      "chunk_count": 26,
+      "char_count": 8073,
+      "error": null
+    },
+    "《火珠林》": {
+      "source_files": [
+        "《火珠林》.md"
+      ],
+      "source_hash": "26f70db090c1e5519238b6d8ed0e62c2",
+      "status": "indexed",
+      "cleaned_at": "2026-03-22T09:55:52.116739",
+      "indexed_at": "2026-03-22T10:03:14.597054",
+      "chunk_count": 53,
+      "char_count": 30057,
+      "error": null
+    },
+    "《命理約言》": {
+      "source_files": [
+        "《命理約言》_converted.md"
+      ],
+      "source_hash": "f2e451d65847b88230aa26dfff732fa8",
+      "status": "indexed",
+      "cleaned_at": "2026-03-22T09:55:52.125749",
+      "indexed_at": "2026-03-22T10:03:22.873202",
+      "chunk_count": 34,
+      "char_count": 58347,
+      "error": null
+    },
+    "金匮要略原文": {
+      "source_files": [
+        "金匮要略原文.md"
+      ],
+      "source_hash": "12f7ad1ca3e6dd7671995bed23cefab3",
+      "status": "indexed",
+      "cleaned_at": "2026-03-22T09:55:52.132739",
+      "indexed_at": "2026-03-22T10:03:25.666137",
+      "chunk_count": 15,
+      "char_count": 17081,
+      "error": null
+    },
+    "紫微斗数全书": {
+      "source_files": [
+        "紫微斗数全书.md"
+      ],
+      "source_hash": "a4170e14795d52e51a5831807cfd4854",
+      "status": "indexed",
+      "cleaned_at": "2026-03-22T09:55:52.145739",
+      "indexed_at": "2026-03-22T10:04:03.161544",
+      "chunk_count": 193,
+      "char_count": 171022,
+      "error": null
+    },
+    "周易尚氏学": {
+      "source_files": [
+        "周易尚氏学.md"
+      ],
+      "source_hash": "58eef2ce4d2c1d89dffde8460101c947",
+      "status": "indexed",
+      "cleaned_at": "2026-03-22T09:55:52.160244",
+      "indexed_at": "2026-03-22T10:04:48.627187",
+      "chunk_count": 245,
+      "char_count": 197209,
+      "error": null
+    },
+    "《奇门遁甲秘笈大全》(诸葛武候) ": {
+      "source_files": [
+        "《奇门遁甲秘笈大全》(诸葛武候) _converted.md"
+      ],
+      "source_hash": "a509132fefc2572a906cee0c9b6768cc",
+      "status": "indexed",
+      "cleaned_at": "2026-03-22T09:55:52.171268",
+      "indexed_at": "2026-03-22T10:05:28.692169",
+      "chunk_count": 125,
+      "char_count": 124062,
+      "error": null
+    }
+  }
+}

@@ -1,0 +1,46 @@
+[Unit]
+Description=RAG API Service - Feng Shui Q&A System
+Documentation=https://github.com/your-repo/rag-system
+After=network.target redis.service
+Wants=redis.service
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/rag/backend
+
+# Python 环境
+Environment="PATH=/var/www/rag/backend/venv/bin"
+Environment="PYTHONUNBUFFERED=1"
+Environment="PYTHONDONTWRITEBYTECODE=1"
+
+# 启动命令
+ExecStart=/var/www/rag/backend/venv/bin/uvicorn app.main:app \
+    --host 127.0.0.1 \
+    --port 8000 \
+    --workers 2 \
+    --loop uvloop \
+    --http httptools
+
+# 重启配置
+Restart=always
+RestartSec=5
+TimeoutStartSec=30
+TimeoutStopSec=30
+
+# 资源限制
+LimitNOFILE=65535
+MemoryMax=4G
+
+# 安全配置
+NoNewPrivileges=true
+PrivateTmp=true
+
+# 日志
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=rag-api
+
+[Install]
+WantedBy=multi-user.target

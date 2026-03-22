@@ -1,0 +1,56 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+.venv/
+ENV/
+
+# 环境变量（包含 API Key，不要上传！）
+.env
+.env.local
+*.env
+
+# 数据文件（太大，不要上传）
+chroma_db/
+*.pkl
+*.pickle
+
+# 日志
+logs/
+*.log
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 上传文件
+uploads/
+*.tmp
+
+# 测试覆盖率
+.coverage
+htmlcov/
+.pytest_cache/
+
+# 前端构建
+frontend/dist/
+frontend/node_modules/
+
+# Claude 相关
+.claude/
+memory/
+
+# Large PDF files
+knowledge_base/raw/books/image_pdf/*.pdf
+knowledge_base/raw/books/text_pdf/*.pdf

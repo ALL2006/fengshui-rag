@@ -1,0 +1,164 @@
+{
+  "completed": [
+    "《七政四余》_part01.pdf",
+    "《七政四余》_part02.pdf",
+    "《七政四余》_part03.pdf",
+    "《七政四余》_part04.pdf",
+    "《七政四余》_part05.pdf",
+    "《六壬神课》_part01.pdf",
+    "《六壬神课》_part02.pdf",
+    "《六壬神课》_part03.pdf",
+    "《六壬神课》_part04.pdf",
+    "《六壬神课》_part05.pdf",
+    "《六壬神课》_part06.pdf",
+    "《六壬神课》_part07.pdf",
+    "《周易》_part01.pdf",
+    "《周易》_part02.pdf",
+    "《周易》_part03.pdf",
+    "《周易》_part04.pdf",
+    "《周易》_part05.pdf",
+    "《周易》_part06.pdf",
+    "《周易》_part07.pdf",
+    "《周易》_part08.pdf",
+    "《周易》_part09.pdf",
+    "《周易》_part10.pdf",
+    "《周易》_part11.pdf",
+    "《周易》_part12.pdf",
+    "《周易》_part13.pdf",
+    "《周易》_part14.pdf",
+    "《周易》_part15.pdf",
+    "《大六壬銀河棹正附集》_part01.pdf",
+    "《大六壬銀河棹正附集》_part02.pdf",
+    "《大六壬銀河棹正附集》_part03.pdf",
+    "《大六壬銀河棹正附集》_part04.pdf",
+    "《大六壬銀河棹正附集》_part05.pdf",
+    "《太乙神数预测》_part01.pdf",
+    "《太乙神数预测》_part02.pdf",
+    "《太乙神数预测》_part03.pdf",
+    "《子平真诠》_part01.pdf",
+    "《子平真诠》_part02.pdf",
+    "《庄子》_part01.pdf",
+    "《庄子》_part02.pdf",
+    "《庄子》_part03.pdf",
+    "《庄子》_part04.pdf",
+    "《庄子》_part05.pdf",
+    "《庄子》_part06.pdf",
+    "《庄子》_part07.pdf",
+    "《庄子》_part08.pdf",
+    "《庄子》_part09.pdf",
+    "《庄子》_part10.pdf",
+    "《庄子》_part11.pdf",
+    "《庄子》_part12.pdf",
+    "《庄子》_part13.pdf",
+    "《渊海子平》_part01.pdf",
+    "《渊海子平》_part02.pdf",
+    "《渊海子平》_part03.pdf",
+    "《渊海子平》_part04.pdf",
+    "《渊海子平》_part05.pdf",
+    "《渊海子平》_part06.pdf",
+    "《渊海子平》_part07.pdf",
+    "《渊海子平》_part08.pdf",
+    "《渊海子平》_part09.pdf",
+    "《渊海子平》_part10.pdf",
+    "《渊海子平》_part11.pdf",
+    "《渊海子平》_part12.pdf",
+    "《渊海子平》_part13.pdf",
+    "《渊海子平》_part14.pdf",
+    "《渊海子平》_part15.pdf",
+    "《疑龙经》.pdf",
+    "《神峰通考》_part01.pdf",
+    "《神峰通考》_part02.pdf",
+    "《神峰通考》_part03.pdf",
+    "《神峰通考》_part04.pdf",
+    "《神峰通考》_part05.pdf",
+    "《神峰通考》_part06.pdf",
+    "《神峰通考》_part07.pdf",
+    "《神峰通考》_part08.pdf",
+    "《紫微斗数全书》四卷.pdf",
+    "《绘图地理五诀》_part01.pdf",
+    "《绘图地理五诀》_part02.pdf",
+    "《绘图地理五诀》_part03.pdf",
+    "《绘图地理五诀》_part04.pdf",
+    "《葬书》_part01.pdf",
+    "《葬书》_part02.pdf",
+    "《葬书》_part03.pdf",
+    "《葬书》_part04.pdf",
+    "《葬书》_part05.pdf",
+    "《葬书》_part06.pdf",
+    "《葬书》_part07.pdf",
+    "《葬书》_part08.pdf",
+    "《葬书》_part09.pdf",
+    "《葬书》_part10.pdf",
+    "《葬书》_part11.pdf",
+    "《葬书》_part12.pdf",
+    "《阴宅集要》_part01.pdf",
+    "《阴宅集要》_part02.pdf",
+    "周易译注_part01.pdf",
+    "周易译注_part02.pdf",
+    "周易译注_part03.pdf",
+    "周易译注_part04.pdf",
+    "周易译注_part05.pdf",
+    "周易译注_part06.pdf",
+    "周易译注_part07.pdf",
+    "周易译注_part08.pdf",
+    "周易译注_part09.pdf",
+    "周易译注_part10.pdf",
+    "周易译注_part11.pdf",
+    "周易译注_part12.pdf",
+    "周易译注_part13.pdf"
+  ],
+  "failed": [
+    {
+      "file": "周易译注_part14.pdf",
+      "error": "no such file: 'E:\\工作区\\rag_system\\rag_system_pro\\knowledge_base\\raw\\books\\split_pdf\\周易译注_part14.pdf'"
+    },
+    {
+      "file": "周易译注_part15.pdf",
+      "error": "no such file: 'E:\\工作区\\rag_system\\rag_system_pro\\knowledge_base\\raw\\books\\split_pdf\\周易译注_part15.pdf'"
+    },
+    {
+      "file": "周易译注_part16.pdf",
+      "error": "no such file: 'E:\\工作区\\rag_system\\rag_system_pro\\knowledge_base\\raw\\books\\split_pdf\\周易译注_part16.pdf'"
+    },
+    {
+      "file": "皇极经世书_part01.pdf",
+      "error": "no such file: 'E:\\工作区\\rag_system\\rag_system_pro\\knowledge_base\\raw\\books\\split_pdf\\皇极经世书_part01.pdf'"
+    },
+    {
+      "file": "皇极经世书_part02.pdf",
+      "error": "no such file: 'E:\\工作区\\rag_system\\rag_system_pro\\knowledge_base\\raw\\books\\split_pdf\\皇极经世书_part02.pdf'"
+    },
+    {
+      "file": "皇极经世书_part03.pdf",
+      "error": "no such file: 'E:\\工作区\\rag_system\\rag_system_pro\\knowledge_base\\raw\\books\\split_pdf\\皇极经世书_part03.pdf'"
+    },
+    {
+      "file": "皇极经世书_part04.pdf",
+      "error": "no such file: 'E:\\工作区\\rag_system\\rag_system_pro\\knowledge_base\\raw\\books\\split_pdf\\皇极经世书_part04.pdf'"
+    },
+    {
+      "file": "皇极经世书_part05.pdf",
+      "error": "no such file: 'E:\\工作区\\rag_system\\rag_system_pro\\knowledge_base\\raw\\books\\split_pdf\\皇极经世书_part05.pdf'"
+    },
+    {
+      "file": "皇极经世书_part06.pdf",
+      "error": "no such file: 'E:\\工作区\\rag_system\\rag_system_pro\\knowledge_base\\raw\\books\\split_pdf\\皇极经世书_part06.pdf'"
+    },
+    {
+      "file": "皇极经世书_part07.pdf",
+      "error": "no such file: 'E:\\工作区\\rag_system\\rag_system_pro\\knowledge_base\\raw\\books\\split_pdf\\皇极经世书_part07.pdf'"
+    },
+    {
+      "file": "皇极经世书_part08.pdf",
+      "error": "no such file: 'E:\\工作区\\rag_system\\rag_system_pro\\knowledge_base\\raw\\books\\split_pdf\\皇极经世书_part08.pdf'"
+    },
+    {
+      "file": "皇极经世书_part09.pdf",
+      "error": "no such file: 'E:\\工作区\\rag_system\\rag_system_pro\\knowledge_base\\raw\\books\\split_pdf\\皇极经世书_part09.pdf'"
+    },
+    {
+      "file": "皇极经世书_part10.pdf",
+      "error": "no such file: 'E:\\工作区\\rag_system\\rag_system_pro\\knowledge_base\\raw\\books\\split_pdf\\皇极经世书_part10.pdf'"
+    }
+  ]
+}
