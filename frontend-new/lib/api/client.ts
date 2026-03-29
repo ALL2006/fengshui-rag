@@ -1,6 +1,6 @@
 import { LoginResponse, LoginRequest, RegisterRequest, ChatResponse, ChatRequest, KnowledgeStatus, StreamChunk, BaziChartRequest, BaziChartResponse, BaziAnalyzeRequest, BaziAnalyzeResponse, UserProfile, UserProfileUpdate, ChartHistoryListResponse, UserFavoriteListResponse, UserFavoriteCreate, UserFavorite, UserSettings, UserSettingsUpdate, AdminUserListResponse, AdminUser, AdminStats } from '@/types'
 
-const BASE_URL = '/rag/api'
+const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || '/rag/api'
 const TOKEN_KEY = 'rag_access_token'
 const REFRESH_TOKEN_KEY = 'rag_refresh_token'
 

@@ -1,15 +1,16 @@
 import type { NextConfig } from "next";
 
+const isDev = process.env.NODE_ENV === 'development';
+
 const nextConfig: NextConfig = {
-  output: 'export',
-  basePath: '/rag',
+  // 生产构建使用静态导出 + basePath，开发模式不加
+  ...(isDev ? {} : {
+    output: 'export' as const,
+    basePath: '/rag',
+    trailingSlash: true,
+  }),
   images: {
     unoptimized: true,
-  },
-  trailingSlash: true,
-  // 显式定义 generateBuildId 修复 Next.js 15.2.4 的 bug
-  generateBuildId: async () => {
-    return 'build-' + Date.now();
   },
 };
 
